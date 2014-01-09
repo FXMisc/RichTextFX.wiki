@@ -1,0 +1,3 @@
+With Java 8 in early access, there are a few oddities that you might encounter when contributing to the project.
+
+* If you are using eclipse, you'll need to [add support](http://wiki.eclipse.org/JDT/Eclipse_Java_8_Support_(BETA)) for Java 8. Even if you do, eclipse's Java 8 support does not support defender methods (using `default` in interface definitions). This makes building the project a little tricky. If you modify a file that has defender methods in it, you'll need to build the project using ant. Then you can go back to editing and running the project from eclipse. If you happen to clean the project from eclipse, you'll need to rebuild it using ant to bypass having eclipse flagging the defender methods as syntax errors.
