@@ -30,7 +30,7 @@ Let me know if there are other JavaFX implementations of code-editing controls. 
 (*) Although not built-in in RichTextFX, these features can be implemented on top of it.  
 (1) That is, independently of any IDE or a larger framework.  
 (2) For example, when you type and reach the right edge of the text area, is the caret followed to the right as you keep typing?  
-(3) For example breakpoints, warnings, errors, ...
+(3) For example breakpoints, warnings, errors, ...  
 (4) Useful for showing e.g. an autocompletion box.  
 (5) Useful for showing customized tooltips for the syntactic element under the mouse.  
 (6) Not that you would ever need line wrapping in a code editor.  
