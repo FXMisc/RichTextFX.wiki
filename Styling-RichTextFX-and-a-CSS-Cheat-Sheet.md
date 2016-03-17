@@ -1,7 +1,7 @@
 ## Because some issues are fixable by CSS...
-There have been a number of questions asking, "How do I change the color of [some object]?" or "How do I change the size of [some object]?"
+There have been a number of questions asking, "How do I change the color of [some object]?" or "How do I change the size of [some object]?", etc.
 
-Instead of a person needing to open up a new question relating to these things and contributors explaining "Just adjust the CSS like so," we've decided to include a CSS Cheat Sheet displaying all the options one can adjust.
+Instead of a person needing to open up a new question relating to these things and contributors explaining "Just adjust the CSS like so," we've decided to include a CSS Guide for RichTextFX.
 
 # Relevant CSS info for RichTextFX
 
