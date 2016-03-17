@@ -45,6 +45,9 @@ So, even if one adjusts the `styled-text-area` style class to include padding, i
         graphic.ifPresent(g -> g.resizeRelocate(graphicOffset.get(), 0, graphicWidth, h));
     }
 ````
+### A possible workaround
+
+Fortunately, this issue does not arise with `VirtualFlow` or `ParagraphText`. So, if one wants to add some padding to `StyledTextArea`, they should apply the padding to the `VirtualFlow`. The same workaround with `ParagraphBox` and `ParagraphText` might work for some cases but not all of them. No cases have been tested.
 
 ## The missing `TextFlow` CSS guide
 
