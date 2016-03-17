@@ -45,6 +45,19 @@ So, even if one adjusts the `styled-text-area` style class to include padding, i
         graphic.ifPresent(g -> g.resizeRelocate(graphicOffset.get(), 0, graphicWidth, h));
     }
 ````
+
+## The missing `TextFlow` CSS guide
+
+The CSS Reference guide does not yet include anything on TextFlow. By looking at its javadoc, however, it seems reasonable to suggest that it supports the following:
+````css
+.text-flow {
+    /* the alignment of the text, where <alignment> can be 
+        [ left | center | right | justify ] and defaults to "left" */
+    -fx-text-alignment: <alignment>;
+    /* when lines are wrapped, the number (double) of pixels between lines */
+    -fx-line-spacing: <number>;
+}
+````
 # The CSS Cheat Sheet
 
 ## Summary of relevant information
