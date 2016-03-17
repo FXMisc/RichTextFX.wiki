@@ -1,0 +1,86 @@
+## Because some issues are fixable by CSS...
+There have been a number of questions asking, "How do I change the color of [some object]?" or "How do I change the size of [some object]?"
+
+Instead of a person needing to open up a new question relating to these things and contributors explaining "Just adjust the CSS like so," we've decided to include a CSS Cheat Sheet displaying all the options one can adjust.
+
+# Relevant CSS info for RichTextFX
+
+## Understanding the design structure of a `StyledTextArea`
+
+What are the components that make up a `StyledTextArea`? There are more than a few and thus why adjusting the CSS can get very complicated very quickly. So, let's overview the components.
+
+- `StyledTextArea` is a Region whose single child is a (vertical) `VirtualFlow` (See Tomas' Flowless project).
+- A `VirtualFlow` is a Region that displays `ParagraphBox`es (the cells of the virtual flow, aka lines of the area).
+- A `ParagraphBox` is a Region that can display some graphic (usually used for the indicating the linenumber) and the styled text via a `ParagraphText`. 
+- A `ParagraphText` is a modified version of `TextFlow` that layouts rich text content and displays the caret (a `Path` object).
+
+So, the five items to keep in mindare:
+- StyledTextArea (Region)
+- VirtualFlow (Region)
+- ParagraphBox (Region)
+- ParagraphText (TextFlow)
+- Caret (Path)
+
+## The CSS' "layout style" isn't always applied
+
+If we look at the core layout code in `StyledTextArea`'s `layoutChildren()` method, we'll see that it doesn't respect padding:
+````java
+@Override protected void layoutChildren() {
+    // virtualFlow's size does not take into account
+    //  any possible padding!!!
+    virtualFlow.resize(getWidth(), getHeight());
+    // other code which isn't relevant in our case...
+}
+````
+So, even if one adjusts the `styled-text-area` style class to include padding, it won't actually apply the style. This issue also shows up in `ParagraphBox`:
+````java
+    @Override protected void layoutChildren() {
+        Bounds bounds = getLayoutBounds();
+        double w = bounds.getWidth();
+        double h = bounds.getHeight();
+        double graphicWidth = getGraphicPrefWidth();
+
+        text.resizeRelocate(graphicWidth, 0, w - graphicWidth, h);
+
+        graphic.ifPresent(g -> g.resizeRelocate(graphicOffset.get(), 0, graphicWidth, h));
+    }
+````
+# The CSS Cheat Sheet
+
+## Summary of relevant information
+
+Name | Style Class | Respects Layout styles | Includes CSS from
+---- | ----------- | ---------------------- | -----------------
+StyledTextArea | "styled-text-area" | No | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
+VirtualFlow | "virtual-flow" | Yes | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
+ParagraphBox | "paragraph-box" | No | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
+ParagraphText | "paragraph-text" | Yes | TextFlow, [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
+Caret | "caret" | N/A | [Path](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#path), [Shape](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#shape), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
+
+## Cheat Sheet
+
+This Cheat Sheet does not include CSS from Region or Node. Use the [CSS Reference Guide](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html).
+````css
+/* StyledTextArea - regular CSS */
+.styled-text-area {
+    // set the entire area's font size to the given size
+    -fx-font-size: <size>;
+
+    // set the background color for selected text
+    -fx-highlight-fill: <paint>;
+
+    // set the foreground color (color of letters) of selected text
+    -fx-highlight-text-fill: <paint>;    
+}
+
+/* StyledTextArea - pseudo states */
+
+ /* special styling applied to the current line (ParagraphBox) */
+.styled-text-area:has-caret {}
+
+ /* special styling applied to the first paragraph (ParagraphBox) */
+.styled-text-area:first-paragraph {}
+
+ /* special styling applied to the last paragraph (ParagraphBox) */
+.styled-text-area:last-paragraph {}
+````
