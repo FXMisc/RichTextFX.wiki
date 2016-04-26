@@ -11,15 +11,16 @@ What are the components that make up a `StyledTextArea`? There are more than a f
 
 - `StyledTextArea` is a Region whose single child is a (vertical) `VirtualFlow` (See Tomas' Flowless project).
 - A `VirtualFlow` is a Region that displays `ParagraphBox`es (the cells of the virtual flow, aka lines of the area).
-- A `ParagraphBox` is a Region that can display some graphic (usually used for the indicating the linenumber) and the styled text via a `ParagraphText`. 
+- A `ParagraphBox` is a Region that can display some graphic factory (specifically, an `IntFunction<Node>` that is usually used for the indicating the linenumber) and the styled text via a `ParagraphText`. 
 - A `ParagraphText` is a modified version of `TextFlow` that layouts rich text content and displays the caret (a `Path` object).
 
-So, the five items to keep in mindare:
+So, the six items to keep in mind are:
 - StyledTextArea (Region)
 - VirtualFlow (Region)
 - ParagraphBox (Region)
 - ParagraphText (TextFlow)
 - Caret (Path)
+- (Optional) LineNumberFactory (Label) - a provided `IntFunction<Node>` graphic factory that indicates the line's line number
 
 ## The CSS' "layout style" isn't always applied
 
@@ -72,6 +73,8 @@ VirtualFlow | "virtual-flow" | Yes | [Region](https://docs.oracle.com/javase/8/j
 ParagraphBox | "paragraph-box" | No | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 ParagraphText | "paragraph-text" | Yes | TextFlow, [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 Caret | "caret" | N/A | [Path](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#path), [Shape](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#shape), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
+---- | ---- | --- | ---
+LineNumberFactory | "lineno" | Yes | [Label](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#label), [Control](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#control), [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 
 ## Cheat Sheet
 
