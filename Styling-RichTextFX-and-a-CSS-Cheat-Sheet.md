@@ -85,9 +85,11 @@ This Cheat Sheet does not include CSS from Region or Node. Use the [CSS Referenc
     // set the entire area's font size to the given size
     -fx-font-size: <size>;
 
+    // CURRENTLY DOES NOT WORK: See Issue #303
     // set the background color for selected text
     -fx-highlight-fill: <paint>;
 
+    // CURRENTLY DOES NOT WORK: See Issue #303
     // set the foreground color (color of letters) of selected text
     -fx-highlight-text-fill: <paint>;    
 }
