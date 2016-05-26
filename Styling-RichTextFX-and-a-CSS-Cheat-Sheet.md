@@ -12,13 +12,15 @@ What are the components that make up a `StyledTextArea`? There are more than a f
 - `StyledTextArea` is a Region whose single child is a (vertical) `VirtualFlow` (See Tomas' Flowless project).
 - A `VirtualFlow` is a Region that displays `ParagraphBox`es (the cells of the virtual flow, aka lines of the area).
 - A `ParagraphBox` is a Region that can display some graphic factory (specifically, an `IntFunction<Node>` that is usually used for the indicating the linenumber) and the styled text via a `ParagraphText`. 
-- A `ParagraphText` is a modified version of `TextFlow` that layouts rich text content and displays the caret (a `Path` object).
+- A `ParagraphText` is a modified version of `TextFlow` that layouts `TextExt` objects (rich text content) and displays the caret (a `Path` object).
+- A `TextExt` is a modified version of `Text` with additional CSS properties.
 
-So, the six items to keep in mind are:
+So, the seven items to keep in mind are:
 - StyledTextArea (Region)
 - VirtualFlow (Region)
 - ParagraphBox (Region)
 - ParagraphText (TextFlow)
+- TextExt (Text)
 - Caret (Path)
 - (Optional) LineNumberFactory (Label) - a provided `IntFunction<Node>` graphic factory that indicates the line's line number
 
@@ -50,6 +52,29 @@ So, even if one adjusts the `styled-text-area` style class to include padding, i
 
 Fortunately, this issue does not arise with `VirtualFlow` or `ParagraphText`. So, if one wants to add some padding to `StyledTextArea`, they should apply the padding to the `VirtualFlow`. The same workaround with `ParagraphBox` and `ParagraphText` might work for some cases but not all of them. No cases have been tested.
 
+## The additional CSS properties for `TextExt`
+
+`TextExt` adds the following CSS properties to a `Text` object. **Note: the underline properties will take affect regardless of the boolean value of `Text#isUnderline()`**:
+````css
+.text {
+    /* the color of the text's background color*/
+    -fx-background-fill: <paint>;
+
+    /* the color of the underline */
+    -fx-underline-color: <paint>;
+
+    /* the width of the underline */
+    -fx-underline-width: <size>;
+
+    /* the dash lengths: allows dot/dash style lines */
+    -fx-underline-dash-array: <size>[ <size>]+;
+
+    /* the StrokeLineCap to use: [ square | butt | round ] 
+       defaults to "square" */
+    -fx-underline-cap: <stroke-line-cap>;
+}
+````
+
 ## The missing `TextFlow` CSS guide
 
 The CSS Reference guide does not yet include anything on TextFlow. By looking at its javadoc, however, it seems reasonable to suggest that it supports the following:
@@ -72,6 +97,7 @@ StyledTextArea | "styled-text-area" | No | [Region](https://docs.oracle.com/java
 VirtualFlow | "virtual-flow" | Yes | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 ParagraphBox | "paragraph-box" | No | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 ParagraphText | "paragraph-text" | Yes | TextFlow, [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
+TextExt | Depends on how styles are applied | N\A | TextExt, [Text](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#text), [Font Properties](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#fontprops), [Shape](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#shape), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 Caret | "caret" | N/A | [Path](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#path), [Shape](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#shape), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 ---- | ---- | --- | ---
 LineNumberFactory | "lineno" | Yes | [Label](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#label), [Control](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#control), [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
