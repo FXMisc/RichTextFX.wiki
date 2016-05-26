@@ -52,42 +52,7 @@ So, even if one adjusts the `styled-text-area` style class to include padding, i
 
 Fortunately, this issue does not arise with `VirtualFlow` or `ParagraphText`. So, if one wants to add some padding to `StyledTextArea`, they should apply the padding to the `VirtualFlow`. The same workaround with `ParagraphBox` and `ParagraphText` might work for some cases but not all of them. No cases have been tested.
 
-## The additional CSS properties for `TextExt`
-
-`TextExt` adds the following CSS properties to a `Text` object. **Note: the underline properties will take affect regardless of the boolean value of `Text#isUnderline()`**:
-````css
-.text {
-    /* the color of the text's background color*/
-    -fx-background-fill: <paint>;
-
-    /* the color of the underline */
-    -fx-underline-color: <paint>;
-
-    /* the width of the underline */
-    -fx-underline-width: <size>;
-
-    /* the dash lengths: allows dot/dash style lines */
-    -fx-underline-dash-array: <size>[ <size>]+;
-
-    /* the StrokeLineCap to use: [ square | butt | round ] 
-       defaults to "square" */
-    -fx-underline-cap: <stroke-line-cap>;
-}
-````
-
-## The missing `TextFlow` CSS guide
-
-The CSS Reference guide does not yet include anything on TextFlow. By looking at its javadoc, however, it seems reasonable to suggest that it supports the following:
-````css
-.text-flow {
-    /* the alignment of the text, where <alignment> can be 
-        [ left | center | right | justify ] and defaults to "left" */
-    -fx-text-alignment: <alignment>;
-    /* when lines are wrapped, the number (double) of pixels between lines */
-    -fx-line-spacing: <number>;
-}
-````
-# The CSS Cheat Sheet
+# The RichTextFX CSS Reference Guide
 
 ## Summary of relevant information
 
@@ -96,8 +61,8 @@ Name | Style Class | Respects Layout styles | Includes CSS from
 StyledTextArea | "styled-text-area" | No | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 VirtualFlow | "virtual-flow" | Yes | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 ParagraphBox | "paragraph-box" | No | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
-ParagraphText | "paragraph-text" | Yes | TextFlow, [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
-TextExt | Depends on how styles are applied | N\A | TextExt, [Text](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#text), [Font Properties](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#fontprops), [Shape](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#shape), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
+ParagraphText | "paragraph-text" | Yes | TextFlow (see below), [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
+TextExt | Depends on how styles are applied | N\A | TextExt (see below), [Text](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#text), [Font Properties](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#fontprops), [Shape](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#shape), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 Caret | "caret" | N/A | [Path](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#path), [Shape](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#shape), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 ---- | ---- | --- | ---
 LineNumberFactory | "lineno" | Yes | [Label](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#label), [Control](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#control), [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
@@ -105,6 +70,8 @@ LineNumberFactory | "lineno" | Yes | [Label](https://docs.oracle.com/javase/8/ja
 ## Cheat Sheet
 
 This Cheat Sheet does not include CSS from Region or Node. Use the [CSS Reference Guide](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html).
+
+### `StyledTextArea` Guide
 ````css
 /* StyledTextArea - regular CSS */
 .styled-text-area {
@@ -133,4 +100,40 @@ This Cheat Sheet does not include CSS from Region or Node. Use the [CSS Referenc
 
  /* special styling applied to the last paragraph (ParagraphBox) */
 .styled-text-area:last-paragraph {}
+````
+
+## The missing `TextFlow` CSS guide
+
+The CSS Reference guide does not yet include anything on TextFlow. By looking at its javadoc, however, it seems reasonable to suggest that it supports the following:
+````css
+.text-flow {
+    /* the alignment of the text, where <alignment> can be 
+        [ left | center | right | justify ] and defaults to "left" */
+    -fx-text-alignment: <alignment>;
+    /* when lines are wrapped, the number (double) of pixels between lines */
+    -fx-line-spacing: <number>;
+}
+````
+
+## The additional CSS properties for `TextExt`
+
+`TextExt` adds the following CSS properties to a `Text` object. **Note: the underline properties will take affect regardless of the boolean value of `Text#isUnderline()`**:
+````css
+.text {
+    /* the color of the text's background color*/
+    -fx-background-fill: <paint>;
+
+    /* the color of the underline */
+    -fx-underline-color: <paint>;
+
+    /* the width of the underline */
+    -fx-underline-width: <size>;
+
+    /* the dash lengths: allows dot/dash style lines */
+    -fx-underline-dash-array: <size>[ <size>]+;
+
+    /* the StrokeLineCap to use: [ square | butt | round ] 
+       defaults to "square" */
+    -fx-underline-cap: <stroke-line-cap>;
+}
 ````
