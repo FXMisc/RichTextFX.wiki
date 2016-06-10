@@ -121,7 +121,7 @@ The CSS Reference guide does not yet include anything on TextFlow. By looking at
 ````css
 .text {
     /* the color of the text's background color*/
-    -fx-background-fill: <paint>;
+    -rtfx-background-color: <paint>;
 
     /* the color of the underline */
     -rtfx-underline-color: <paint>;
