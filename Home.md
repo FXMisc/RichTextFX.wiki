@@ -1,4 +1,4 @@
-Welcome to the CodeAreaFX wiki!
+Welcome to the RichTextFX wiki!
 
 ###Some general useful info:
 - **RichTextFX as a `Control`**: 
