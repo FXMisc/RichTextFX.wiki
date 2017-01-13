@@ -31,7 +31,7 @@ The following diagram shows the core classes which RichTextFX uses internally. T
 
 Essentially, the code is divided into two packages: the Model part (org.fxmisc.richtext.model) and the View part (org.fxmisc.richtext). The Model contains the structure of the document, and the View uses the Model to render the document in a JavaFX scene.
 
-## The core Model classes are:
+### The core Model classes are:
 
 * Paragraph
 
@@ -45,7 +45,7 @@ Essentially, the code is divided into two packages: the Model part (org.fxmisc.r
 
   These classes and interfaces are used as a pointer into the document to specify a particular position inside the document. Essentially, a TwoLevelNavigator contains a major index (such as the Paragraph index within the document) and a minor index (such as the segment index within the Paragraph).
 
-## The core View classes are:
+### The core View classes are:
 
 * TextExt
 
