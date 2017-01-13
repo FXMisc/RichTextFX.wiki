@@ -27,7 +27,7 @@ Make sure to check https://github.com/TomasMikula/ReactFX/wiki when you start ha
 
 The following diagram shows the core classes which RichTextFX uses internally. They are described in more detail below.
 
-...
+![Class Diagram](https://github.com/afester/RichTextFX/blob/doc/images/RichTextFX.png)
 
 Essentially, the code is divided into two packages: the Model part (org.fxmisc.richtext.model) and the View part (org.fxmisc.richtext). The Model contains the structure of the document, and the View uses the Model to render the document in a JavaFX scene.
 
