@@ -25,7 +25,8 @@ Make sure to check https://github.com/TomasMikula/ReactFX/wiki when you start ha
 
 # Core classes
 
-The following diagram shows the core classes which RichTextFX uses internally. They are described in more detail below.
+The following diagram shows the core classes which RichTextFX uses internally (use "Open image in new tab" from your browser's context menu to get a larger image). They are described in more detail below.
+
 
 ![Class Diagram](https://github.com/afester/RichTextFX/blob/doc/images/RichTextFX.png)
 
