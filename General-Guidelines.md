@@ -1,5 +1,3 @@
-# General principles
-
 RichTextFX is a JavaFX rich text rendering and editing engine. However, it is not meant to be a complete rich text editor ("Batteries not included"), but it should be easily extensible so that any kind of rich text can be rendered and edited.
 
 The design of RichTextFX is based on several core principles:
