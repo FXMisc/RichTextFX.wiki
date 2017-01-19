@@ -2,4 +2,4 @@
  * [[General guidelines]]
  * [[Core classes]]
  * [[Implementing custom objects]]
- * [[CSS reference guide]]
+ * [[RichTextFX CSS Reference Guide]]
