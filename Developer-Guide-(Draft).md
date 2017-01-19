@@ -69,6 +69,3 @@ Note that the layouting makes use if the FlowLess component.
 * StyledTextArea and its sub classes
 
   StyledTextArea is only capable of rendering StyledText segments. This class hierarchy can be used to implement text editors such as code editors with syntax highlighting.
-
-
-# Implementing a custom object
