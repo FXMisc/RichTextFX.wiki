@@ -1,4 +1,4 @@
-* [[Developer guide]]
+* [[Developer Guide (Draft)]]
  * [[General guidelines]]
  * [[Core classes]]
  * [[Implementing custom objects]]
