@@ -1,4 +1,5 @@
 * [[Home]]
+* [[Known Issues]]
 * **Developer Guide (Draft)**
  * [[General guidelines]]
  * [[Core classes]]
