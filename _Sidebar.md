@@ -1,5 +1,5 @@
 * [[Home]]
-* [[Developer Guide (Draft)]]
+* **Developer Guide (Draft)**
  * [[General guidelines]]
  * [[Core classes]]
  * [[Implementing custom objects]]
