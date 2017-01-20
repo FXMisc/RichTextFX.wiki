@@ -33,7 +33,25 @@ Essentially, the code is divided into two packages: the Model part (org.fxmisc.r
 
   This class adds a label (such as a line number) in front of the Paragraph text.
 
-Note that the layouting makes use if the FlowLess component.
+  Note that the layouting makes use of the FlowLess component.
+
+* StyledTextAreaBehavior
+
+  This is essentially the controller for the styled text area. It takes the user input and modifies the model appropriately. When the model has been modified, the view is adjusted by recreating the affected cells of the text flow layout. 
+
+  StyledTextAreaBehavior uses InputMapTemplates from the (WellBehavedFX(https://github.com/TomasMikula/WellBehavedFX ) library. This allows to define actions for keyboard actions in an almost declarative way. For example, the editsBase input map maps the primary control keys like DELETE, BACKSPACE or ENTER. If we want to add a specific key mapping and perform a special action, we can simply add that key or key combination as an additional consumer. Lets say we want to add SHIFT-ENTER to add functionality for a soft line break, or SHIFT-TAB for some outdent functionality. Those key combinations can be added like
+
+   ```
+   InputMapTemplate<StyledTextAreaBehavior, KeyEvent> editsBase = sequence(
+   ...
+      // tab & newline
+      consume(keyPressed(ENTER, SHIFT_DOWN), (b, e) -> b.model.addSoftLinebreak()),
+      consume(keyPressed(TAB, SHIFT_DOWN), (b, e) -> b.model.outdent()),
+   ...
+   );
+   ```
+
+   All what then needs to be done is to implement the corresponding `addSoftLinebreak()` and `outdent()` methods in the model. Those methods will now be called whenever SHIFT-ENTER or SHIFT-TAB is pressed.
 
 * GenericStyledArea
 
