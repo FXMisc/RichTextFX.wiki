@@ -56,7 +56,7 @@ Essentially, the code is divided into two packages: the Model part (org.fxmisc.r
    );
    ```
 
-   All what then needs to be done is to implement the corresponding `addSoftLinebreak()` and `outdent()` methods in the `StyledTextAreaModel` class. Those methods will now be called whenever `SHIFT-ENTER` or `SHIFT-TAB` is pressed and can adjust the model accordingly.
+   Then, one only needs to implement the corresponding `addSoftLinebreak()` and `outdent()` methods in the `StyledTextAreaModel` class. Those methods will now be called whenever `SHIFT-ENTER` or `SHIFT-TAB` is pressed and can adjust the model accordingly.
 
 #### Overriding Default Behavior
 
@@ -71,7 +71,7 @@ Essentially, the code is divided into two packages: the Model part (org.fxmisc.r
 
 * GenericStyledArea
 
-  This is the base area which all other area classes subclass. It is a generic rich text area which can be parameterized to render any kind of rich text. Sub class this class when rendering custom objects.
+  This is the base area which all other area classes subclass. It is a generic rich text area which can be parameterized to render any kind of rich text. Subclass this class when rendering custom objects.
 
 * StyledTextArea and its sub classes
 
