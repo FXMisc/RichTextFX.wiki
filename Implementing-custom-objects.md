@@ -15,6 +15,7 @@ The following three (3) conditions need to be met for undo/redo to work on custo
 ### Bare Minimum Pattern to Follow
 
 To implement a custom object, you will need to have three things:
+
 1. A non-empty version of your object
 2. An empty version of your object
 3. A `SegOps` (an object that handles segment operations on your object).
