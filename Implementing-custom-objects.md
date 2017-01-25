@@ -20,9 +20,8 @@ To implement a custom object, you will need to have three things:
 2. An empty version of your object
 3. A `SegOps` (an object that handles segment operations on your object).
 
-#### Non-Text Custom Object Pattern
+#### Non-Text Custom Object Pattern (e.g. image, emoticon, shape, etc.)
 
-If your custom object is a non-text object (e.g. image, emoticon, shape, etc.), you should follow this pattern
 Ideally, you would use an interface for your custom object, have both object versions implement this interface, and use only one object for the empty version of your object. For example...
 ````java
 public interface CustomObject<S> {
