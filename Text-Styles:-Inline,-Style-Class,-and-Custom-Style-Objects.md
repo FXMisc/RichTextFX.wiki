@@ -29,36 +29,85 @@ In `GenericStyledArea` (the base area which other areas subclass), one must deno
 
 1. If you don't have a custom style object and merely want to style each Text object separately, you should just use `InlineCssTextArea`. Its style object is `String` and its `applyStyle` is `(Text text, String cssStyleString) -> text.setStyle(cssStyleString);`
 2. If you don't have a custom style object and have text that should be styled according to certain categories (think code editors highlighting keywords in the language), you should use `StyleClassedTextArea` or `CodeArea` (a subclass of StyleClassedTextArea). Its style object is `Collection<String>` and its `applyStyle` is `(Text text, Collection<String> styleClasses) -> text.getStyleClass().addAll(styleClasses)`
-3. If you want to use your own custom style object, you can use a `BiConsumer` from the first approach, the second approach, or supply one that mixes the two. The following example shows the mixture approach.
-    ````java
-    public class CustomStyleObject {
-        private final boolean useRedText;
-        private final int rotation;
-        private final String backgroundStyleClass
+3. If you want to use your own custom style object, please see the next section.
 
-        // getters & constructors removed for brevity
+### Implementing a Custom Style Object
+
+Before thinking of how to design the object, think about how you will apply it. The required `applyStyle` BiConsumer can still follow the `InlineCssTextArea` approach (via `setStyle(String)`), the `StyleClassedTextArea` appraoch (via `getStyleClass().addAll(styleClasses)`), or a mixture of the two.
+
+If creating a custom style object that will follow the `InlineCssTextArea` approach, one should follow this pattern:
+````java
+public class CustomObject {
+    // example fields: use your own in implementation
+    private final boolean useRedText;
+    private final int rotate;
+
+    // getters, setters, & constructors
+
+    String toCss() {
+        String css = useRedText ? "-fx-font-color: red;" : "";
+        return css + "-fx-rotation: " + rotate + ";";
+}
+
+// apply style would look like
+(Text text, CustomObject style) -> text.setStyle(style.toCSS());
+````
+If creating a custom style object that will follow the `StyleClassedTextArea` approach, one should follow this pattern:
+````java
+public class CustomObject {
+    // example fields: use your own in implementation
+    private final boolean includeRedText;
+    private final boolean includeCaretHand;
+
+    // getters, setters, & constructors
+
+    private void calculateListSize() {
+        int size = includeRedText ? 1 : 0;
+        size += includeCaretHand ? 1 : 0;
+        return size;
     }
-    
-    // then use this BiConsumer as your applyStyle:
-    (Text text, CustomStylObject style) -> {
-        // apply a style class first
-        text.getStyleClass().add(style.getBackgroundStyleClass());
 
-        // selectively apply css that overrides style class
-        String cssStyle = "";
-        if (style.isUseRedText() {
-            cssStyle = "-fx-font-color: red;"
-        }
-        cssStyle = cssStyle + "-fx-rotation: " + rotation + ";";
-        text.setStyle(cssStyle);
+    Collection<String> toList() {
+        List<String> list = new ArrayList(calcualteListSize());
+        if (includeRedText) { list.add(".red-text"); }
+        if (includeCaretHand) { list.add(".text-with-caret"); }
+        return list;
+}
+
+// apply style would look like
+(Text text, CustomObject style) -> text.getStyleClass().addAll(style.toList());
+````
+
+If you wish to use an approach that mixes the two, you should follow this pattern:
+````java
+public class CustomStyleObject {
+    // example fields: use your own in implementation
+    private final boolean useRedText;
+    private final int rotation;
+    private final String backgroundStyleClass
+
+     // getters, setters, & constructors removed for brevity
+}
+ 
+// then use this BiConsumer as your applyStyle
+(Text text, CustomStylObject style) -> {
+    // apply a style class first
+    text.getStyleClass().add(style.getBackgroundStyleClass());
+    // selectively apply css that overrides style class
+    String cssStyle = "";
+    if (style.isUseRedText() {
+        cssStyle = "-fx-font-color: red;"
     }
+    cssStyle = cssStyle + "-fx-rotation: " + rotation + ";";
+    text.setStyle(cssStyle);
+}
 
-    // then you would write in your project
-    CustomStyleObject style = new CustomStyleObject(true, 40, ".red-text");
-    int from = 10;
-    int to = 30;
-    area.setStyle(from, to, style);
-    ````
+// then you would write in your project
+CustomStyleObject style = new CustomStyleObject(true, 40, ".red-text");
+int from = 10;
+int to = 30;
+area.setStyle(from, to, style);
+````
 
 ### Style Class Pattern
 
