@@ -94,11 +94,14 @@ This Cheat Sheet does not include CSS from Region or Node. Use the [CSS Referenc
  /* special styling applied to the current line (ParagraphBox) */
 .styled-text-area:has-caret {}
 
- /* special styling applied to the first paragraph (ParagraphBox) */
-.styled-text-area:first-paragraph {}
+ /* WARNING: ':last-paragraph' must be applied BEFORE ':first-paragraph' if using both for both to work! 
+        (Takes into account an area with only one line.) */
 
  /* special styling applied to the last paragraph (ParagraphBox) */
 .styled-text-area:last-paragraph {}
+
+ /* special styling applied to the first paragraph (ParagraphBox) */
+.styled-text-area:first-paragraph {}
 ````
 
 ## The missing `TextFlow` CSS guide
