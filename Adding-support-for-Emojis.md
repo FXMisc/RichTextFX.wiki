@@ -1,0 +1,1 @@
+Until this page is better written/explained, see [afester's example](https://github.com/TomasMikula/RichTextFX/issues/427#issuecomment-276000727)
