@@ -8,7 +8,7 @@ There are two approaches how to support inline emojis, like
 
 ### Embedding as custom objects
 
-The emojis can be made available as images and then embedded using the custom object approach. See ... for more information.
+The emojis can be made available as images and then embedded using the custom object approach. See [Implementing custom objects](https://github.com/TomasMikula/RichTextFX/wiki/Implementing-custom-objects)... for more information.
 
 ### Using the UNICODE codepoints
 
