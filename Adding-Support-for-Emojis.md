@@ -1,13 +1,16 @@
 This section is based on a request to support emojis in RichTextFX (https://github.com/TomasMikula/RichTextFX/issues/427).
 
 There are two approaches how to support inline emojis, like 
-![:-D](http://apps.timwhitlock.info/static/images/emoji/emoji-apple/1f602.png) or ![:-)](http://apps.timwhitlock.info/static/images/emoji/emoji-apple/1f603.png). 
+![:-D](http://apps.timwhitlock.info/static/images/emoji/emoji-apple/1f602.png) or ![:-)](http://apps.timwhitlock.info/static/images/emoji/emoji-apple/1f603.png):
+
+* Embedd them as images using the custom objects approach
+* Use the corresponding UNICODE codepoints
 
 ### Embedding as custom objects
 
 The emojis can be made available as images and then embedded using the custom object approach. See ... for more information.
 
-### Using an UNICODE font
+### Using the UNICODE codepoints
 
 UNICODE contains [codepoints for emojis and other symbols](http://apps.timwhitlock.info/emoji/tables/unicode) starting at U+1F600. By adding characters which contain those codepoints into a text segment, the emojis can be directly embedded into any text.
 
