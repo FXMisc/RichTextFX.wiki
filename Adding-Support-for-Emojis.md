@@ -12,7 +12,7 @@ The emojis can be made available as images and then embedded using the custom ob
 
 ### Using the UNICODE codepoints
 
-UNICODE contains [codepoints for emojis and other symbols](http://apps.timwhitlock.info/emoji/tables/unicode) starting at U+1F600. By adding characters which contain those codepoints into a text segment, the emojis can be directly embedded into any text.
+UNICODE contains [codepoints for emojis and other symbols](http://apps.timwhitlock.info/emoji/tables/unicode) starting at `U+1F600`. By adding characters for those codepoints into a text segment, the emojis can be directly embedded into any text.
 
 However, an appropriate font is required which contains the necessary glyphs to render those codepoints. The following example uses the JavaKeywords demo to show the approach.
 
@@ -31,7 +31,7 @@ If any character is rendered as square, this usually indicates that the used fon
 
 Let's apply the following modifications to the JavaKeyword demo (see also http://stackoverflow.com/a/16866962/1611055):
 
-* We need to downloaded an appropriate font (https://github.com/MorbZ/OpenSansEmoji/blob/master/OpenSansEmoji.ttf) and put it in the `org.fxmisc.richtext.demo` package
+* We need to downloaded an appropriate font (for example, https://github.com/MorbZ/OpenSansEmoji/blob/master/OpenSansEmoji.ttf) and put it in the `org.fxmisc.richtext.demo` package
 * In the demo's start method, we add code to load the font: `Font.loadFont(JavaKeywords.class.getResource("OpenSansEmoji.ttf").toExternalForm(), 10);`
 * In the `java-keywords.css` file, we are adding
 
