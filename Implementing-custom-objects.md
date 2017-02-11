@@ -16,8 +16,8 @@ The following three (3) conditions need to be met for undo/redo to work on custo
 
 To implement a custom object, you will need to have three things:
 
-1. A non-empty version of your object
-2. An empty version of your object
+1. A non-empty immutable version of your object
+2. An empty immutable version of your object
 3. A `SegOps` (an object that handles segment operations on your object).
 
 #### Non-Text Custom Object Pattern (e.g. image, emoticon, shape, etc.)
@@ -59,12 +59,15 @@ public interface CustomObject<S> {
 }
 public class RealObject<S> implements CustomObject<S> {
     // implementation
+    // Note: setters should always return a new immutable RealObject
 }
 public class EmptyObject<S> implements CustomObject<S> {
     // style is null. No need to worry about NPEs being thrown
     // if you implement length-related methods correctly (see next point)
     private final S style = null;
     public final S getStyle() { return style; }
+
+    // Note: setters should always return "this" or the single EmptyObject
 }
 ````
 Then, in your `CustomObjectOps` class, you would write the following code. Be sure to be careful how you implement methods that deal with length! `RealObject` will always have a length of `1` because `charAt()` and `getText()` will always return `/ufffc`.
