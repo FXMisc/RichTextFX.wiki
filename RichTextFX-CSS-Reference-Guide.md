@@ -103,19 +103,6 @@ This Cheat Sheet does not include CSS from Region or Node. Use the [CSS Referenc
  /* special styling applied to the first paragraph (ParagraphBox) */
 .styled-text-area:first-paragraph {}
 ````
-#### Default Text Styling
-Note: the area's `nodeFactory` must return a `TextExt` object in order for RichTextFX-specific CSS styles to work. This occurs by default in subclasses of `StyledTextArea`. However, developing areas with custom object support need to return a `TextExt` object for text in order for this to work.
-````css
-/* Using class selector */
-.styled-text-area .virtual-flow .paragraph-box .paragraph-text .text {
-    /* Text and RichTextFX-specific CSS styling */
-}
-
-/* Using ID selector */
-#codeArea .virtual-flow .paragraph-box .paragraph-text .text {
-    /* Text and RichTextFX-specific CSS styling */
-}
-````
 
 ## The missing `TextFlow` CSS guide
 
@@ -134,7 +121,7 @@ The CSS Reference guide does not yet include anything on TextFlow. By looking at
 
 `TextExt` adds the following CSS properties to a `Text` object. **Note: the underline properties will take affect regardless of the boolean value of `Text#isUnderline()`.** Additionally, the prefix `-rtfx` is used to distinguish RichTextFX-added CSS from the JavaFX Text CSS:
 ````css
-.styled-text-area .virtual-flow .paragraph-box .paragraph-text .text {
+.styled-text-area .text {
     /* the color of the text's background color*/
     -rtfx-background-color: <paint>;
 
