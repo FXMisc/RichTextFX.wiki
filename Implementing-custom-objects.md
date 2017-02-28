@@ -12,6 +12,9 @@ The following three (3) conditions need to be met for undo/redo to work on custo
 2. A properly implemented `Codec` for your `SEG` must be set via `GenericStyledArea.setStyleCodecs()`
 3. The `Object.equals( Object obj )` method must be overridden and properly implemented by your `SEG`
 
+#### If you want RichTextFX-specific CSS styling to work properly...
+Your area's `nodeFactory` must return a `TextExt` object to display that text, not the regular `Text` object, in order for RichTextFX-specific CSS styling to work. 
+
 ### Bare Minimum Pattern to Follow
 
 To implement a custom object, you will need to have three things:
