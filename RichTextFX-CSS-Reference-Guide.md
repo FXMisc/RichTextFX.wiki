@@ -139,3 +139,49 @@ The CSS Reference guide does not yet include anything on TextFlow. By looking at
     -rtfx-underline-cap: <stroke-line-cap>;
 }
 ````
+## Issue with StyleClassed-based CSS Default Styling
+
+When an area's text is styled **by default** using style classes, for example:
+````css
+.styled-text-area .text {
+    -fx-fill: white;
+}
+````
+... then any additional styling must include the same selector prefix. In other words, if one wanted to apply the style class "red" to the area, one would need to precede it with ".styled-text-area " in order for that style class to be applied properly. Thus, given the following code...
+````java
+StyleClassedTextArea area = // creation code;
+
+// from 0 to 19, default style is used
+area.setStyle(20, 40, Collections.singleton("green"); 
+area.setStyle(41, 60, Collections.singleton("red");
+````
+````css
+/* THIS WILL NOT WORK AS IT DOES NOT INCLUDE DEFAULT's SELECTOR(S) PREFIX */
+.green {
+    -fx-fill: green;
+}
+/* THIS WILL WORK */
+.styled-text-area .red {
+    -fx-fill: white;
+}
+````
+The same applies if one sets the area's id, as shown by `CodeArea`, a subclass of `StyleClassedTextArea`:
+````java
+CodeArea area = new CodeArea("int x = 3 + 5;");
+area.setId("codeArea");
+area.computeHighlighting();
+````
+````css
+/* default text styling */
+#codeArea .text {
+    -fx-fill: white;
+}
+/* Overriding styling for key words */
+#codeArea .keyword {
+    -fx-fill: blue;
+}
+/* Overriding styling for operators */
+#codeArea .operator {
+    -fx-fill: purple;
+}
+````
