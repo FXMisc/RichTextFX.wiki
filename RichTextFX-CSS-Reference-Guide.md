@@ -72,8 +72,8 @@ LineNumberFactory | "lineno" | Yes | [Label](https://docs.oracle.com/javase/8/ja
 This Cheat Sheet does not include CSS from Region or Node. Use the [CSS Reference Guide](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html).
 
 ### `StyledTextArea` Guide
+#### Regular CSS
 ````css
-/* StyledTextArea - regular CSS */
 .styled-text-area {
     /* set the entire area's font size to the given size */
     -fx-font-size: <size>;
@@ -88,9 +88,9 @@ This Cheat Sheet does not include CSS from Region or Node. Use the [CSS Referenc
        set the foreground color (color of letters) of selected text */
     -fx-highlight-text-fill: <paint>;    
 }
-
-/* StyledTextArea - pseudo states */
-
+````
+#### Pseudo States
+````css
  /* special styling applied to the current line (ParagraphBox) */
 .styled-text-area:has-caret {}
 
@@ -102,6 +102,13 @@ This Cheat Sheet does not include CSS from Region or Node. Use the [CSS Referenc
 
  /* special styling applied to the first paragraph (ParagraphBox) */
 .styled-text-area:first-paragraph {}
+````
+#### Default Text Styling
+Note: the area's `nodeFactory` must return a `TextExt` object in order for RichTextFX-specific CSS styles to work. This occurs by default in subclasses of `StyledTextArea`. However, developing areas with custom object support need to return a `TextExt` object for text in order for this to work.
+````csss
+.paragraph-box > .paragraph-text > .text {
+    /* Text and RichTextFX-specific CSS styling */
+}
 ````
 
 ## The missing `TextFlow` CSS guide
@@ -121,7 +128,7 @@ The CSS Reference guide does not yet include anything on TextFlow. By looking at
 
 `TextExt` adds the following CSS properties to a `Text` object. **Note: the underline properties will take affect regardless of the boolean value of `Text#isUnderline()`.** Additionally, the prefix `-rtfx` is used to distinguish RichTextFX-added CSS from the JavaFX Text CSS:
 ````css
-.text {
+.paragraph-box > .paragraph-text > .text {
     /* the color of the text's background color*/
     -rtfx-background-color: <paint>;
 
