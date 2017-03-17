@@ -1,5 +1,7 @@
 Welcome to the RichTextFX wiki!
 
+For a comparison of other third-party rich text areas for JavaFX, see [JavaFX Controls for Code Editing].
+
 * [[General guidelines]]
 * [[Core classes]]
 * [[Text Styles: Inline, Style Class, and Custom Style Objects]]
