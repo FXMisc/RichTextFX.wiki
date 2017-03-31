@@ -112,8 +112,14 @@ The CSS Reference guide does not yet include anything on TextFlow. By looking at
     /* the alignment of the text, where <alignment> can be 
         [ left | center | right | justify ] and defaults to "left" */
     -fx-text-alignment: <alignment>;
-    /* when lines are wrapped, the number (double) of pixels between lines */
-    -fx-line-spacing: <number>;
+
+    /* WARNING: Never use the line spacing CSS as it will never change the visuals of the area. 
+
+        It is only applied when a TextFlow has a Text object containing a newline character,
+        which never occurs in a RTFX area. Instead, one should add padding to ParagraphBox's top/bottom
+        to simulate line spacing. Note: TextFlow's line spacing CSS does not add spacing in-between
+        lines on a wrapped multi-line "paragraph" */
+    /* -fx-line-spacing: <number>; */
 }
 ````
 
