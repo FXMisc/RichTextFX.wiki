@@ -26,16 +26,7 @@ So, the seven items to keep in mind are:
 
 ## The CSS' "layout style" isn't always applied
 
-If we look at the core layout code in `StyledTextArea`'s `layoutChildren()` method, we'll see that it doesn't respect padding:
-````java
-@Override protected void layoutChildren() {
-    // virtualFlow's size does not take into account
-    //  any possible padding!!!
-    virtualFlow.resize(getWidth(), getHeight());
-    // other code which isn't relevant in our case...
-}
-````
-So, even if one adjusts the `styled-text-area` style class to include padding, it won't actually apply the style. This issue also shows up in `ParagraphBox`:
+[See #508 for more info](https://github.com/TomasMikula/RichTextFX/issues/508). If we look at the layout code in `ParagraphBox`'s `layoutChildren()` method, we'll see that it doesn't respect padding. So, even if one adjusts the `paragraph-box` style class to include padding, it won't actually apply the style:
 ````java
     @Override protected void layoutChildren() {
         Bounds bounds = getLayoutBounds();
@@ -48,9 +39,6 @@ So, even if one adjusts the `styled-text-area` style class to include padding, i
         graphic.ifPresent(g -> g.resizeRelocate(graphicOffset.get(), 0, graphicWidth, h));
     }
 ````
-### A possible workaround
-
-Fortunately, this issue does not arise with `VirtualFlow` or `ParagraphText`. So, if one wants to add some padding to `StyledTextArea`, they should apply the padding to the `VirtualFlow`. The same workaround with `ParagraphBox` and `ParagraphText` might work for some cases but not all of them. No cases have been tested.
 
 # The RichTextFX CSS Reference Guide
 
@@ -58,7 +46,7 @@ Fortunately, this issue does not arise with `VirtualFlow` or `ParagraphText`. So
 
 Name | Style Class | Respects Layout styles | Includes CSS from
 ---- | ----------- | ---------------------- | -----------------
-StyledTextArea | "styled-text-area" | No | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
+StyledTextArea | "styled-text-area" | Yes | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 VirtualFlow | "virtual-flow" | Yes | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 ParagraphBox | "paragraph-box" | No | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 ParagraphText | "paragraph-text" | Yes | TextFlow (see below), [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
