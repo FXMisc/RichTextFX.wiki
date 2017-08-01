@@ -73,71 +73,70 @@ public class EmptyObject<S> implements CustomObject<S> {
     // Note: setters should always return "this" or the single EmptyObject
 }
 ````
-Then, in your `CustomObjectOps` class, you would write the following code. Be sure to be careful how you implement methods that deal with length! `RealObject` will always have a length of `1` because `charAt()` and `getText()` will always return `/ufffc`.
+Then, in your `CustomObjectOps` class, you would extend `SegmentOpsBase` for text-related objects or `NodeSegmentOpsBase` for non-text-related objects (e.g. shapes, images, etc.).
+
+#### Custom Text-Based Segment Ops
 ````java
-public class CustomObjectOps implements SegmentOps<CustomObject<S>> {
+public class CustomTextObjectOps extends SegmentOpsBase<CustomObject<S>> {
     
-    private final EmptyObject<S> emptySeg = new EmptyObject<>();
-
-    @Override
-    public int length(CustomObject<S> seg) {
-        // non-empty seg's length is always 1
-        return seg == emptySeg ? 0 : 1;
+    public CustomTextObjectOps() {
+        super(new EmptyObject<>());
     }
 
-    @Override
-    public char charAt(CustomObject<S> seg, int index) {
-        return seg == emptySeg ? '\0' : '\ufffc';
+    public int realLength(CustomObject<S> seg) {
+        return seg.length();
     }
 
-    @Override
-    public String getText(CustomObject<S> seg) {
-        return seg == emptySeg ? "" : "\ufffc";
+    public char realCharAt(CustomObject<S> seg, int index) {
+        return seg.charAt(index);
     }
 
-    @Override
+    public String realGetText(CustomObject<S> seg) {
+        return seg.getText();
+    }
+
     public CustomObject<S> subSequence(CustomObject<S> seg, int start, int end) {
-        if (start < 0) {
-            throw new IllegalArgumentException("Start cannot be negative. Start = " + start);
-        }
-        if (end > length(seg)) {
-            throw new IllegalArgumentException("End cannot be greater than segment's length");
-        }
-        return start == 0 && end == 1
-                ? seg
-                : emptySeg;
+        return seg.subSequence(start, end);
     }
 
-    @Override
     public CustomObject<S> subSequence(CustomObject<S> seg, int start) {
-        if (start < 0) {
-            throw new IllegalArgumentException("Start cannot be negative. Start = " + start);
-        }
-        return start == 0
-                ? seg
-                : emptySeg;
+        return seg.subSequence(start);
     }
 
-    @Override
-    public S getStyle(CustomObject<S> seg) {
+    public S realGetStyle(CustomObject<S> seg) {
         return seg.getStyle();
     }
 
-    @Override
-    public CustomObject<S> setStyle(CustomObject<S> seg, S style) {
+    public CustomObject<S> realSetStyle(CustomObject<S> seg, S style) {
         return seg.setStyle(style);
     }
 
     @Override
     public Optional<CustomObject<S>> join(CustomObject<S> currentSeg, CustomObject<S> nextSeg) {
-        // a custom non-text object can never be merged with another such object
+        // returns either an empty optional when the two cannot be merged
+        //  or an optional containing the merged segment
         return Optional.empty();
     }
 
+}
+````
+
+#### Custom Node-Based Segment Ops
+````java
+public class CustomNodeObjectOps<S> extends NodeSegmentOpsBase<CustomObject<S>, S> {
+
+    public CustomNodeObjectOps() {
+        super(new EmptyObject());
+    }
+
     @Override
-    public CustomObject<S> createEmpty() {
-        // save memory!
-        return emptySeg;
+    public S realGetStyle(CustomObject<S> customObject) {
+        return customObject.getStyle();
+    }
+
+    @Override
+    public CustomObject<S> realSetStyle(CustomObject<S> customObject, S style) {
+        return customObject.setStyle(style);
     }
 }
 ````
