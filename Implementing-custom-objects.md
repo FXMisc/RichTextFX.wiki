@@ -40,7 +40,7 @@ public interface CustomObject<S> {
             }
 
             @Override
-            public void encode(DataOutputStream os, LinkedImage<S> i) throws IOException {
+            public void encode(DataOutputStream os, CustomObject<S> i) throws IOException {
                 // don't encode EmptyObject
                 if (i.getStyle() != null) {
                     // encode object code here...
@@ -50,7 +50,7 @@ public interface CustomObject<S> {
             }
 
             @Override
-            public RealLinkedImage<S> decode(DataInputStream is) throws IOException {
+            public CustomObject<S> decode(DataInputStream is) throws IOException {
                 // decode object code here
                 
                 // decode style
