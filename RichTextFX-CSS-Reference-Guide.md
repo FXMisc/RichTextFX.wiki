@@ -100,8 +100,20 @@ The CSS Reference guide does not yet include anything on TextFlow. By looking at
 `TextExt` adds the following CSS properties to a `Text` object. **Note: the underline properties will take affect regardless of the boolean value of `Text#isUnderline()`.** Additionally, the prefix `-rtfx` is used to distinguish RichTextFX-added CSS from the JavaFX Text CSS:
 ````css
 .styled-text-area .text {
-    /* the color of the text's background color*/
+    /* the color of the text's background color */
     -rtfx-background-color: <paint>;
+
+    /* the color of the border around a section of text */
+    -rtfx-border-stroke-color: <paint>;
+
+    /* the width of the border around a section of text */
+    -rtfx-border-stroke-width: <size>;
+
+    /* the type of the border around a section of text */
+    -rtfx-border-stroke-type: [inside | outside | centered];
+
+    /* the border's dash lengths: allows dot/dash style borders */
+    -rtfx-border-stroke-dash-array: <size>[ <size>]+;
 
     /* the color of the underline */
     -rtfx-underline-color: <paint>;
@@ -109,7 +121,7 @@ The CSS Reference guide does not yet include anything on TextFlow. By looking at
     /* the width of the underline */
     -rtfx-underline-width: <size>;
 
-    /* the dash lengths: allows dot/dash style lines */
+    /* the underline's dash lengths: allows dot/dash style lines */
     -rtfx-underline-dash-array: <size>[ <size>]+;
 
     /* the StrokeLineCap to use: [ square | butt | round ] 
