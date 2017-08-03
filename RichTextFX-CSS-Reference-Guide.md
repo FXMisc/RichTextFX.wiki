@@ -63,6 +63,9 @@ This Cheat Sheet does not include CSS from Region or Node. Use the [CSS Referenc
 ````
 #### Pseudo States
 ````css
+ /* special styling applied when the area is not editable */
+.styled-text-area:read-only {}
+
  /* special styling applied to the current line (ParagraphBox) */
 .styled-text-area:has-caret {}
 
