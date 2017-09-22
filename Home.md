@@ -9,3 +9,4 @@ For a comparison of other third-party rich text areas for JavaFX, see [[JavaFX C
 * [[RichTextFX CSS Reference Guide]]
 * [[Adding Support for Emojis]]
 * [[Known Issues]]
+* [[Test Automation]]
