@@ -6,3 +6,4 @@
 * [[RichTextFX CSS Reference Guide]]
 * [[Adding Support for Emojis]]
 * [[Known Issues]]
+* [[Test Automation]]
