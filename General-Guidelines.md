@@ -34,3 +34,10 @@ With that being the goal, suggested features that fall into these categories wil
 2. Features that can be implemented on top of RichTextFX, such as search-and-replace functionality (which would affect those using non-text custom objects). Features that need to be implemented in the code base to work, like [#222](https://github.com/TomasMikula/RichTextFX/issues/222), would be merged.
 
 However, if one wants to demonstrate how RichTextFX could be used with a specific syntax-highlighter, search-and-replace functionality, emoticon support out-of-box, etc., one can submit a PR for the `richtextfx-demos` package, and that would be merged. <br>**Note: Keep in mind that such PRs would fall under the license of this project.**
+
+## RichTextFX Dependencies
+
+- [ReactFX](https://github.com/TomasMikula/ReactFX) - See the project's wiki to find a tutorial about `EventStream`s and `Val`/`Var` as they are used throughout this project.
+- [UndoFX](https://github.com/TomasMikula/UndoFx) - See the project's ReadMe
+- [Flowless](https://github.com/FXMisc/Flowless) - See the project's ReadMe and javadoc (see release 0.6 or higher)
+- [WellBehavedFX](https://github.com/TomasMikula/WellBehavedFX) - See the project's ReadMe and [GenericStyledAreaBehavior](https://github.com/FXMisc/RichTextFX/blob/master/richtextfx/src/main/java/org/fxmisc/richtext/GenericStyledAreaBehavior.java) as an example of what it's API looks like.
