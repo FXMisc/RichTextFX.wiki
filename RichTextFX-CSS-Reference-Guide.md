@@ -9,6 +9,7 @@ Instead of a person needing to open up a new question relating to these things a
 
 What are the components that make up a `StyledTextArea`? There are more than a few and thus why adjusting the CSS can get very complicated very quickly. So, let's overview the components.
 
+- A `VirtualizedScrollPane` is a Region that displays a StyledTextArea and sometimes displays a horizontal and/or vertical scroll bar. In short, it adds scrollbars to the area.
 - `StyledTextArea` is a Region whose single child is a (vertical) `VirtualFlow` (See Tomas' Flowless project).
 - A `VirtualFlow` is a Region that displays `ParagraphBox`es (the cells of the virtual flow, aka lines of the area).
 - A `ParagraphBox` is a Region that can display some graphic factory (specifically, an `IntFunction<Node>` that is usually used for the indicating the linenumber) and the styled text via a `ParagraphText`. 
@@ -16,6 +17,7 @@ What are the components that make up a `StyledTextArea`? There are more than a f
 - A `TextExt` is a modified version of `Text` with additional CSS properties.
 
 So, the seven items to keep in mind are:
+- VirtualizedScrollPane (Region)
 - StyledTextArea (Region)
 - VirtualFlow (Region)
 - ParagraphBox (Region)
@@ -30,8 +32,9 @@ So, the seven items to keep in mind are:
 
 Name | Style Class | Includes CSS from
 ---- | ----------- | -----------------
+VirtualizedScrollPane | "virtualized-scroll-pane" | [VirtualizedScrollPane](https://github.com/FXMisc/Flowless/wiki#css-reference-guide), [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 StyledTextArea | "styled-text-area" | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
-VirtualFlow | "virtual-flow" | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
+VirtualFlow | "virtual-flow" | [VirtualFlow](https://github.com/FXMisc/Flowless/wiki#css-reference-guide), [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 ParagraphBox | "paragraph-box" | [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 ParagraphText | "paragraph-text" | TextFlow (see below), [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 TextExt | Depends on how styles are applied | TextExt (see below), [Text](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#text), [Font Properties](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#fontprops), [Shape](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#shape), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
