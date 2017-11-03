@@ -69,8 +69,8 @@ public class CustomObject {
 
     Collection<String> toList() {
         List<String> list = new ArrayList(calcualteListSize());
-        if (includeRedText) { list.add(".red-text"); }
-        if (includeCaretHand) { list.add(".text-with-caret"); }
+        if (includeRedText) { list.add("red-text"); }
+        if (includeCaretHand) { list.add("text-with-caret"); }
         return list;
 }
 
