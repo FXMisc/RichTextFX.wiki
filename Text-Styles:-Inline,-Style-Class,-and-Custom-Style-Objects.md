@@ -20,7 +20,7 @@ Thus, there are two ways to style a `Text` object.
 
 1. via inline CSS styling: `text.setStyle("-fx-text-alignment: right;");`
     - This is useful for applying a specific style to only one instance.
-2. via CSS style classes: `text.getStyleClass().add(".right-aligned-text");` where a style sheet with `.right-aligned-text { -fx-text-alignment: right; }` is added to the scene graph.
+2. via CSS style classes: `text.getStyleClass().add("right-aligned-text");` where a style sheet with `.right-aligned-text { -fx-text-alignment: right; }` is added to the scene graph.
     - This is useful for applying a specific style to all instances of a class or styling things by category.
 
 ### Applying Styles
@@ -103,7 +103,7 @@ public class CustomStyleObject {
 }
 
 // then you would write in your project
-CustomStyleObject style = new CustomStyleObject(true, 40, ".red-text");
+CustomStyleObject style = new CustomStyleObject(true, 40, "red-text");
 int from = 10;
 int to = 30;
 area.setStyle(from, to, style);
@@ -116,7 +116,7 @@ This section merely shows the code pattern one must use to style text via style 
 ````java
 // in your code
 StyleClassedTextArea area = // creation code;
-List<String> styleClasses = Arrays.asList(".red-text", ".text-with-caret");
+List<String> styleClasses = Arrays.asList("red-text", "text-with-caret");
 int from = 10;
 int to = 30;
 area.setStyle(from, to, styleClasses);
