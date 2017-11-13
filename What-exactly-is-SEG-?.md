@@ -14,8 +14,9 @@ The `SEG` object was made completely generic, so that it does not need any speci
 
 So, to answer the question, what exactly is **`SEG`**? Technically it's any data type that you want to display in the area. It can be any POJO, for example Address or Person or `String` which is what it is in `InlineCssTextArea`. 
 
+To display `SEGs` visually in the area a node factory function needs to be supplied that receives `StyledSegment<SEG, S>` as a parameter and returns an object that extends `Node`. So if for example `SEG` was of type Person one could for instance display the person's name and surname in a Hyperlink control, or maybe display a thumbnail pic of the person with ImageView.
+
 **`SEG`** can also be a combination of data types, like `String` and `Image`. This can be done by using the type-container-like type, Either: Either<String, Image>. Such an object is either the left type (String) or the right type (Image). Theoretically, one could use it to render multiple objects such as `Either<String, Either<Image, Either<Table, Video>>>`, but this gets rather hectic since Java doesn't support type aliases.
 
 Bear in mind that each `SEG` type needs a corresponding `SegmentOps` implementation. So for `Strings` you can use one of the `SegmentOps.styledTextOps()` variants, and for `Images` or any other POJO you can extend `NodeSegmentOpsBase`. Also note that `SEG` must be immutable.
 
-To display `SEGs` visually in the area a node factory function needs to be supplied that receives `StyledSegment<SEG, S>` as a parameter and returns an object that extends `Node`. So if for example `SEG` was of type Person one could for instance display the person's name and surname in a Hyperlink control, or maybe display a thumbnail pic of the person with ImageView.
