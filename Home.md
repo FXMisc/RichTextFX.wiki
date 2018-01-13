@@ -4,6 +4,7 @@ For a comparison of other third-party rich text areas for JavaFX, see [[JavaFX C
 
 * [[General guidelines]]
 * [[Core classes]]
+* [[What exactly is SEG ?]]
 * [[Text Styles: Inline, Style Class, and Custom Style Objects]]
 * [[Implementing custom objects]]
 * [[RichTextFX CSS Reference Guide]]
