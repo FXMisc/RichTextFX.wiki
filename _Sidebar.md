@@ -2,7 +2,7 @@
 * [[General guidelines]]
 * [[Core classes]]
 * [[Text Styles: Inline, Style Class, and Custom Style Objects]]
-* [[What exactly is SEG ?]]
+* [[PS, S, and SEG: Explaining the main generics in RichTextFX]]
 * [[Implementing custom objects]]
 * [[RichTextFX CSS Reference Guide]]
 * [[Adding Support for Emojis]]
