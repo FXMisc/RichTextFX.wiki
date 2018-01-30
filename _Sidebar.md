@@ -4,6 +4,7 @@
 * [[Text Styles: Inline, Style Class, and Custom Style Objects]]
 * [[PS, S, and SEG: Explaining the main generics in RichTextFX]]
 * [[Implementing custom objects]]
+* [[How to Override the Default Behavior]]
 * [[RichTextFX CSS Reference Guide]]
 * [[Adding Support for Emojis]]
 * [[Known Issues]]
