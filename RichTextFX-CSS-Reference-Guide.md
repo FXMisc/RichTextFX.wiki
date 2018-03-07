@@ -15,6 +15,8 @@ What are the components that make up a `StyledTextArea`? There are more than a f
 - A `ParagraphBox` is a Region that can display some graphic factory (specifically, an `IntFunction<Node>` that is usually used for the indicating the linenumber) and the styled text via a `ParagraphText`. 
 - A `ParagraphText` is a modified version of `TextFlow` that layouts `TextExt` objects (rich text content) and displays the caret (a `Path` object).
 - A `TextExt` is a modified version of `Text` with additional CSS properties.
+- A `CaretNode` is a Path used to render a caret in the area
+- A `SelectionPath` is a Path used to render a portion of a selection on a given paragraph.
 
 So, the seven items to keep in mind are:
 - VirtualizedScrollPane (Region)
@@ -23,7 +25,8 @@ So, the seven items to keep in mind are:
 - ParagraphBox (Region)
 - ParagraphText (TextFlow)
 - TextExt (Text)
-- Caret (Path)
+- CaretNode (Path)
+- SelectionPath (Path)
 - (Optional) LineNumberFactory (Label) - a provided `IntFunction<Node>` graphic factory that indicates the line's line number
 
 # The RichTextFX CSS Reference Guide
@@ -39,6 +42,7 @@ ParagraphBox | "paragraph-box" | [Region](https://docs.oracle.com/javase/8/javaf
 ParagraphText | "paragraph-text" | TextFlow (see below), [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 TextExt | Depends on how styles are applied | TextExt (see below), [Text](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#text), [Font Properties](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#fontprops), [Shape](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#shape), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 Caret | "caret" | [Path](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#path), [Shape](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#shape), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
+SelectionPath | "selection" | [Path](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#path), [Shape](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#shape), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 ---- | ---- | --- | ---
 LineNumberFactory | "lineno" | [Label](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#label), [Control](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#control), [Region](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#region), [Node](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/doc-files/cssref.html#node)
 
@@ -52,16 +56,6 @@ This Cheat Sheet does not include CSS from Region or Node. Use the [CSS Referenc
 .styled-text-area {
     /* set the entire area's font size to the given size */
     -fx-font-size: <size>;
-
-    /* set the blink rate of the area */
-    -fx-caret-blink-rate: <duration>;
-
-    /* set the background color for selected text */
-    -fx-highlight-fill: <paint>;
-
-    /* CURRENTLY DOES NOT WORK: See Issue #303
-       set the foreground color (color of letters) of selected text */
-    -fx-highlight-text-fill: <paint>;    
 }
 ````
 #### Pseudo States
@@ -80,6 +74,15 @@ This Cheat Sheet does not include CSS from Region or Node. Use the [CSS Referenc
 
  /* special styling applied to the first paragraph (ParagraphBox) */
 .styled-text-area:first-paragraph {}
+````
+
+### RTFX-Specific CSS for CaretNode
+
+````css
+.caret {
+    /* set the blink rate of the area */
+    -rtfx-blink-rate: <duration>;
+}
 ````
 
 ## The missing `TextFlow` CSS guide
