@@ -21,7 +21,7 @@ To implement a custom object, you will need to have three things:
 
 #### Non-Text Custom Object Pattern (e.g. image, emoticon, shape, etc.)
 
-See the Hyperlink Demo for an example.
+See the [Hyperlink Demo](https://github.com/FXMisc/RichTextFX/tree/master/richtextfx-demos/src/main/java/org/fxmisc/richtext/demo/hyperlink) for an example.
 
 Ideally, you would use an interface for your custom object, have both object versions implement this interface, and use only one object for the empty version of your object. For example...
 ````java
