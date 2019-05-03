@@ -6,7 +6,7 @@ The following three (3) conditions need to be met for undo/redo to work on custo
 
 1. The `preserveStyle` parameter must be TRUE when invoking the `GenericStyledArea` constructor.
 2. A properly implemented `Codec` for your `SEG` must be set via `GenericStyledArea.setStyleCodecs()`
-3. The `Object.equals( Object obj )` method must be overridden and properly implemented by your `SEG`
+3. ~The _Object.equals( Object obj )_ method must be overridden and properly implemented by your _SEG_~ ([Requirement removed by #795](https://github.com/FXMisc/RichTextFX/pull/795))
 
 ### If you want RichTextFX-specific CSS styling to work properly...
 Your area's `nodeFactory` must return a `TextExt` object to display that text, not the regular `Text` object, in order for RichTextFX-specific CSS styling to work. 
