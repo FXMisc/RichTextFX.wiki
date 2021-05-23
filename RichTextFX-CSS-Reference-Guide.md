@@ -181,3 +181,4 @@ area.computeHighlighting();
     -fx-fill: purple;
 }
 ````
+* Note: in some cases, the default JavaFX font does not support certain CSS properties such as `-fx-font-weight` or `-fx-font-style`. This is a JavaFX issue and not a richtextfx issue. If you experience issues with certain properties, try using different fonts.
