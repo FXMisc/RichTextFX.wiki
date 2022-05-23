@@ -81,8 +81,8 @@ This Cheat Sheet does not include CSS from Region or Node. Use the [CSS Referenc
 
 ````css
 .caret {
-    /* set the blink rate of the area */
-    -rtfx-blink-rate: <duration>;
+    /* set the blink rate of the area as [number][ms|s|m|h] */
+    -rtfx-blink-rate: <duration>ms;
 }
 ````
 
