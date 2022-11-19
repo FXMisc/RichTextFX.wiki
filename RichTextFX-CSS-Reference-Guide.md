@@ -133,6 +133,12 @@ The CSS Reference guide does not yet include anything on TextFlow. By looking at
     /* the StrokeLineCap to use: [ square | butt | round ] 
        defaults to "square" */
     -rtfx-underline-cap: <stroke-line-cap>;
+
+    /* the radius used to create waved underline */
+    -rtfx-underline-wave-radius: <size>;
+
+    /* the offset between text and underline */
+    -rtfx-underline-offset: <size>;
 }
 ````
 ## Issue with StyleClassed-based CSS Default Styling
