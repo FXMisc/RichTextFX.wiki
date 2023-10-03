@@ -98,6 +98,10 @@ The CSS Reference guide does not yet include anything on TextFlow. By looking at
     /* the amount of pixels to separate lines in a multi-line paragraph
        (e.g. when `area.isWrapText() == true`) */
     -fx-line-spacing: <number>;
+
+    /* the size of a tab stop in spaces, defaults to 8
+       (values less than 1 are treated as 1) */
+    -fx-tab-size: <number>;
 }
 ````
 
