@@ -162,13 +162,13 @@ area.setStyle(20, 40, Collections.singleton("green");
 area.setStyle(41, 60, Collections.singleton("red");
 ````
 ````css
-/* THIS WILL NOT WORK AS IT DOES NOT INCLUDE DEFAULT's SELECTOR(S) PREFIX */
+/* THIS WILL NOT WORK AS IT DOES NOT INCLUDE THE DEFAULT's SELECTOR(S) PREFIX */
 .green {
     -fx-fill: green;
 }
 /* THIS WILL WORK */
 .styled-text-area .red {
-    -fx-fill: white;
+    -fx-fill: red;
 }
 ````
 The same applies if one sets the area's id, as shown by `CodeArea`, a subclass of `StyleClassedTextArea`:
