@@ -143,7 +143,9 @@ The CSS Reference guide does not yet include anything on TextFlow. By looking at
 
     /* the offset between text and underline */
     -rtfx-underline-offset: <size>;
-}
+
+    /* the gap for double underlining, i.e: two parallel straight or wavy lines */
+    -rtfx-underline-double-gap: <size>;}
 ````
 ## Issue with StyleClassed-based CSS Default Styling
 
